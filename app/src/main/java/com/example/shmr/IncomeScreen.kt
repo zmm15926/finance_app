@@ -69,6 +69,7 @@ fun IncomeScreen( totalAmount:String, items:List<IncomeUiModel>,
 ) {
     val navController: NavHostController = rememberNavController()
     Scaffold(
+        containerColor = Color(0xFFFEF7FF),
         topBar = {
             Surface(
                 modifier = Modifier.fillMaxWidth(),

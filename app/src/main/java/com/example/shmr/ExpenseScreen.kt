@@ -58,6 +58,7 @@ import androidx.compose.material3.AssistChipDefaults
 @Composable
 fun ExpenseScreen(title: String, totalAmount: String, items: List<ExpenseUiModel>) {
     Scaffold(
+        containerColor = Color(0xFFFEF7FF),
         topBar = {
             Surface(
                 //modifier = Modifier.fillMaxWidth(),

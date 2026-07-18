@@ -57,6 +57,7 @@ fun AccountScreen(
     //OnAnalyticScreen:()->Unit
 ) {
     Scaffold(
+        containerColor = Color(0xFFFEF7FF),
         topBar = {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
