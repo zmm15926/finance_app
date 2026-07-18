@@ -40,13 +40,13 @@ import androidx.navigation.NavHostController
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AnalyticScreen(onBackClick:()->Unit, onChartClick:()->Unit) {
+fun AnalyticScreen() {
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {Text("Аналитика", color = Color(0xFF1D1B20), fontSize = 28.sp) },
                 navigationIcon = {
-                    IconButton(onClick = onBackClick){
+                    IconButton(onClick = {  }){
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Назад",
@@ -63,13 +63,15 @@ fun AnalyticScreen(onBackClick:()->Unit, onChartClick:()->Unit) {
             contentPadding = innerPadding
         ) {
             item {
-                Box(modifier = Modifier.clickable { onChartClick() }) {
+                Box(modifier = Modifier.clickable {  }) {
                     PieDonut(totalAmount = "123")
                 }
             }
             item{
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(modifier = Modifier.size(8.dp).clip(CircleShape))
+                    Box(modifier = Modifier
+                        .size(8.dp)
+                        .clip(CircleShape))
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(text = " bhgfdxf", fontSize = 14.sp, color = Color.Black)
                 }
@@ -82,7 +84,10 @@ fun AnalyticScreen(onBackClick:()->Unit, onChartClick:()->Unit) {
 fun PieDonut(totalAmount: String){
     Box(
         contentAlignment = Alignment.Center,
-        modifier = Modifier.fillMaxWidth().height(180.dp).padding(16.dp)
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(180.dp)
+            .padding(16.dp)
     ) {
         Canvas(modifier = Modifier.size(140.dp)) {
             drawArc(color = Color(0xFFBB86FC), startAngle = -90f, sweepAngle = 220f, useCenter = false, style = Stroke(18.dp.toPx()))

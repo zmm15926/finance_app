@@ -102,7 +102,7 @@ fun ExpenseScreen(title: String, totalAmount: String, items: List<ExpenseUiModel
                             ) {
                                 Icon(
                                     painter = painterResource(id = R.drawable.ic_analytics),
-                                    modifier = Modifier.size(width = 18.dp, height = 14.dp),
+                                    modifier = Modifier.size(24.dp),
                                     tint = Color(0xFF333333),
                                     contentDescription = "Открыть аналитику"
                                 )
@@ -113,7 +113,7 @@ fun ExpenseScreen(title: String, totalAmount: String, items: List<ExpenseUiModel
                             ) {
                                 Icon(
                                     imageVector = Icons.Filled.Tune,
-                                    modifier = Modifier.size(18.dp),
+                                    modifier = Modifier.size(24.dp),
                                     contentDescription = "Фильтры аналитики",
                                     tint = Color(0xFF49454F)
                                 )
@@ -135,9 +135,10 @@ fun ExpenseScreen(title: String, totalAmount: String, items: List<ExpenseUiModel
                     ) {
                         Text(
                             text = "расходы, всего",
-                            color = Color(0xFF49454F),
+                            color = Color(0xFF49454F).copy(alpha = 0.5f),
                             fontSize = 14.sp,
                             fontFamily = FontFamily.SansSerif,
+                            fontWeight = FontWeight.Medium,
                         )
                         Text(
                             text = totalAmount,

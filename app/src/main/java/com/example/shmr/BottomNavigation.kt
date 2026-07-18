@@ -27,7 +27,7 @@ sealed class BottomNavigation(val title: String, val icon: Int, val route: Strin
     object Expenses: BottomNavigation("Расходы", R.drawable.ic_vector, "expenses_route", iconWidth = 16.dp, iconHeight = 20.01.dp,)
     object Income: BottomNavigation("Доходы", R.drawable.ic_income, "income_route", iconWidth = 20.dp, iconHeight = 10.dp,)
     object Account: BottomNavigation("Счета", R.drawable.ic_person, "account_route", iconWidth = 14.dp, iconHeight = 18.dp,)
-    //object Analytic:bottomNavigation("Аналитика",Icons.Default.Analytics, "Аналитика")
+    object Analytic:BottomNavigation("Аналитика",R.drawable.ic_analytics, "analytic", iconWidth = 18.dp, iconHeight = 14.dp)
     //object AddScreen:bottomNavigation("Добавить", Icons.Default.Add, "Добавить")
 }
 
@@ -136,7 +136,8 @@ fun AppNavigation(){
                 ExpenseScreen(title= "Расходы", totalAmount = "323 524 ₽", items = MockData.expenses)
             }
             composable(BottomNavigation.Income.route){
-                IncomeScreen(totalAmount = "136 250 ₽", items = MockData.incomes)
+                IncomeScreen(totalAmount = "136 250 ₽", items = MockData.incomes,
+                    OnAnalyticScreen ={navController.navigate(BottomNavigation.Analytic.route)})
             }
             composable(BottomNavigation.Account.route){
                 AccountScreen(
@@ -144,12 +145,10 @@ fun AppNavigation(){
                     //OnAnalyticScreen = { navController.navigate(bottomNavigation.Analytic.route) }
                 )
             }
-            /*composable(bottomNavigation.Analytic.route){
+            composable(BottomNavigation.Analytic.route){
                 AnalyticScreen(
-                    onBackClick={navController.popBackStack()},
-                    onChartClick={}
                 )
-            }*/
+            }
 
         }
     }

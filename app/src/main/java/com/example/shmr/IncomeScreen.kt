@@ -57,14 +57,17 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
 import com.example.shmr.domain.IncomeUiModel
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun IncomeScreen( totalAmount:String, items:List<IncomeUiModel>
-    //OnAnalyticScreen:()->Unit
+fun IncomeScreen( totalAmount:String, items:List<IncomeUiModel>,
+    OnAnalyticScreen:()->Unit
 ) {
+    val navController: NavHostController = rememberNavController()
     Scaffold(
         topBar = {
             Surface(
@@ -100,12 +103,12 @@ fun IncomeScreen( totalAmount:String, items:List<IncomeUiModel>
                             )
                         },
                         actions = {
-                            IconButton(onClick = {  },
+                            IconButton(onClick = { navController.navigate(BottomNavigation.Analytic.route) },
                                 modifier = Modifier.size(48.dp)
                             ) {
                                 Icon(
                                     painter = painterResource(id = R.drawable.ic_analytics),
-                                    modifier = Modifier.size(width = 18.dp, height = 14.dp),
+                                    modifier = Modifier.size(24.dp),
                                     tint = Color(0xFF333333),
                                     contentDescription = "Открыть аналитику"
                                 )
@@ -115,7 +118,7 @@ fun IncomeScreen( totalAmount:String, items:List<IncomeUiModel>
                             ) {
                                 Icon(
                                     imageVector = Icons.Filled.Tune,
-                                    modifier = Modifier.size(18.dp),
+                                    modifier = Modifier.size(24.dp),
                                     contentDescription = "Фильтры аналитики",
                                     tint = Color(0xFF49454F)
                                 )
@@ -133,9 +136,10 @@ fun IncomeScreen( totalAmount:String, items:List<IncomeUiModel>
                     ) {
                         Text(
                             text = "доходы, всего",
-                            color = Color(0xFF49454F),
+                            color = Color(0xFF49454F).copy(alpha = 0.5f),
                             fontSize = 14.sp,
                             fontFamily = FontFamily.SansSerif,
+                            fontWeight = FontWeight.Medium
                         )
                         Text(
                             text = totalAmount,
