@@ -16,9 +16,3 @@ sealed class AnalyticsUiState {
         val retryAction: () -> Unit
     ) : AnalyticsUiState()
 }
-
-data class CategoryBreakdown(
-    val category: String,
-    val amount: Double,
-    val percent: Int
-)
