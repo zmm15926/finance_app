@@ -14,20 +14,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
-import com.example.shmr.domain.MockData
+import com.example.shmr.domain.models.MockData
 import com.example.shmr.ui.theme.LocalNavColors
 import androidx.compose.material3.*
 import androidx.compose.ui.unit.Dp
 import androidx.navigation.compose.*
+import com.example.shmr.presentation.accounts.AccountScreen
+import com.example.shmr.presentation.analytics.AnalyticsScreen
+import com.example.shmr.presentation.expenses.ExpenseScreen
+import com.example.shmr.presentation.incomes.IncomeScreen
 
 
-sealed class BottomNavigation(val title: String, val icon: Int, val route: String,  val iconWidth: Dp, val iconHeight: Dp, ) {
-    object Expenses: BottomNavigation("Расходы", R.drawable.ic_vector, "expenses_route", iconWidth = 16.dp, iconHeight = 20.01.dp,)
-    object Income: BottomNavigation("Доходы", R.drawable.ic_income, "income_route", iconWidth = 20.dp, iconHeight = 10.dp,)
-    object Account: BottomNavigation("Счета", R.drawable.ic_person, "account_route", iconWidth = 14.dp, iconHeight = 18.dp,)
-    object Analytic:BottomNavigation("Аналитика",R.drawable.ic_analytics, "analytic", iconWidth = 18.dp, iconHeight = 14.dp)
+sealed class BottomNavigation(val title: String, val icon: Int, val route: String,  ) {
+    object Expenses: BottomNavigation("Расходы", R.drawable.ic_vector, "expenses_route")
+    object Income: BottomNavigation("Доходы", R.drawable.ic_income, "income_route")
+    object Account: BottomNavigation("Счета", R.drawable.ic_person, "account_route")
+    object Analytic:BottomNavigation("Аналитика",R.drawable.ic_analytics, "analytic")
     //object AddScreen:bottomNavigation("Добавить", Icons.Default.Add, "Добавить")
 }
 
@@ -74,21 +77,10 @@ fun AppNavigation(){
                                     restoreState = true
                                 }
                             },
-                            icon = {
-                                Box(
-                                    modifier = Modifier.size(24.dp),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
+                            icon = {Icon(
                                         painter = painterResource(id = item.icon),
-                                        contentDescription = item.title,
-                                        modifier = Modifier.size(
-                                            width = item.iconWidth,
-                                            height = item.iconHeight
-                                        ),
-
-                                        )
-                                }
+                                        contentDescription = item.title
+                                    )
                             },
                             label = { Text(item.title, ) },
                         )
@@ -133,21 +125,28 @@ fun AppNavigation(){
             startDestination =BottomNavigation.Expenses.route,
         ){
             composable(BottomNavigation.Expenses.route) {
-                ExpenseScreen(title= "Расходы", totalAmount = "323 524 ₽", items = MockData.expenses)
+                ExpenseScreen(
+                    onAnalyticsClick = {
+                        navController.navigate(BottomNavigation.Analytic.route)
+                    }
+                )
             }
             composable(BottomNavigation.Income.route){
-                IncomeScreen(totalAmount = "136 250 ₽", items = MockData.incomes,
-                    OnAnalyticScreen ={navController.navigate(BottomNavigation.Analytic.route)})
+                IncomeScreen(
+                    onAnalyticsClick = {
+                        navController.navigate(BottomNavigation.Analytic.route)
+                    }
+                )
             }
             composable(BottomNavigation.Account.route){
                 AccountScreen(
-                    totalAmount = "136 250 ₽", items = MockData.accounts
-                    //OnAnalyticScreen = { navController.navigate(bottomNavigation.Analytic.route) }
+                    onAnalyticsClick = {
+                        navController.navigate(BottomNavigation.Analytic.route)
+                    }
                 )
             }
-            composable(BottomNavigation.Analytic.route){
-                AnalyticScreen(
-                )
+            composable(BottomNavigation.Analytic.route) {
+                AnalyticsScreen()
             }
 
         }
