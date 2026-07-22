@@ -56,12 +56,9 @@ data class IncomeUiModel(
 data class AccountUiModel(
     val id: String,
     val name: String,
-    val balance: String,
+    val description: String? = null,
     val emoji: String,  // ← эмодзи для отображения
-) {
-    val icon: String
-        get() = emoji
-}
+)
 
 /**
  * Тип транзакции.
@@ -85,6 +82,7 @@ data class AnalyticsCategoryUiModel(
     val amount: Double,
     val color: Color
 )
+
 
 
 
