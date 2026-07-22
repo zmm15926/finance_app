@@ -1,5 +1,6 @@
 package com.example.shmr.domain.models
 
+import android.graphics.Color
 import java.util.Date
 
 /**
@@ -78,3 +79,12 @@ data class CategoryBreakdown(
     val amount: Double,
     val percent: Int
 )
+
+data class AnalyticsCategoryUiModel(
+    val name: String,
+    val amount: Double,
+    val color: Color
+)
+
+
+

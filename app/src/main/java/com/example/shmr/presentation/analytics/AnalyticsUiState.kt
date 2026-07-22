@@ -3,6 +3,15 @@ package com.example.shmr.presentation.analytics
 import com.example.shmr.domain.models.CategoryBreakdown
 import com.example.shmr.domain.models.Transaction
 
+/**
+ * Состояния экрана аналитики.
+ *
+ * Требования:
+ * - Loading (пока «загружаем»)
+ * - Content
+ * - Empty
+ * - Error
+ */
 sealed class AnalyticsUiState {
     object Loading : AnalyticsUiState()
     data class Content(
@@ -16,9 +25,3 @@ sealed class AnalyticsUiState {
         val retryAction: () -> Unit
     ) : AnalyticsUiState()
 }
-
-data class CategoryBreakdown(
-    val category: String,
-    val amount: Double,
-    val percent: Int
-)

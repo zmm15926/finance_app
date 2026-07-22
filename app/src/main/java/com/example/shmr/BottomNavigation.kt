@@ -46,45 +46,48 @@ fun AppNavigation(){
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
     val navColors = LocalNavColors.current
+    val shouldShowBottomBar = currentRoute in listItems.map { it.route }
     Scaffold(
         bottomBar = {
-            Surface(
-                tonalElevation = 0.dp,
-                border = BorderStroke(
-                    width = 1.dp,
-                    color = Color(0xFFC4C7C5)
-                )
-            ) {
-                NavigationBar(
-                    containerColor = Color(0xFFF3EDF7),
+            if (shouldShowBottomBar) {
+                Surface(
+                    tonalElevation = 0.dp,
+                    border = BorderStroke(
+                        width = 1.dp,
+                        color = Color(0xFFC4C7C5)
+                    )
                 ) {
-                    listItems.forEach { item ->
-                        NavigationBarItem(
-                            selected = currentRoute == item.route,
-                            colors =  NavigationBarItemDefaults.colors(
-                                indicatorColor = Color(0xFFE8DEF8),
-                                selectedIconColor = navColors.selectedColor,
-                                unselectedIconColor = navColors.unselectedColor,
-                                selectedTextColor= navColors.selectedColor,
-                                unselectedTextColor= navColors.unselectedColor,
-                            ),
-                            onClick = {
-                                navController.navigate(item.route) {
-                                    popUpTo(navController.graph.startDestinationId) {
-                                        saveState = true
+                    NavigationBar(
+                        containerColor = Color(0xFFF3EDF7),
+                    ) {
+                        listItems.forEach { item ->
+                            NavigationBarItem(
+                                selected = currentRoute == item.route,
+                                colors =  NavigationBarItemDefaults.colors(
+                                    indicatorColor = Color(0xFFE8DEF8),
+                                    selectedIconColor = navColors.selectedColor,
+                                    unselectedIconColor = navColors.unselectedColor,
+                                    selectedTextColor= navColors.selectedColor,
+                                    unselectedTextColor= navColors.unselectedColor,
+                                ),
+                                onClick = {
+                                    navController.navigate(item.route) {
+                                        popUpTo(navController.graph.startDestinationId) {
+                                            saveState = true
+                                        }
+                                        launchSingleTop = true
+                                        restoreState = true
                                     }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
-                            icon = {Icon(
-                                        painter = painterResource(id = item.icon),
-                                        contentDescription = item.title
-                                    )
-                            },
-                            label = { Text(item.title, ) },
-                        )
+                                },
+                                icon = {Icon(
+                                    painter = painterResource(id = item.icon),
+                                    contentDescription = item.title
+                                )
+                                },
+                                label = { Text(item.title, ) },
+                            )
 
+                        }
                     }
                 }
             }
@@ -146,7 +149,10 @@ fun AppNavigation(){
                 )
             }
             composable(BottomNavigation.Analytic.route) {
-                AnalyticsScreen()
+                AnalyticsScreen(
+                    onBackClick = {
+                        navController.popBackStack()                    }
+                )
             }
 
         }
