@@ -1,142 +1,154 @@
 package com.example.shmr.presentation.analytics.components.bottomSheets
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import com.example.shmr.domain.models.AccountUiModel
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AccountsBottomSheet(
-    selectedAccountId: String?,
-    accounts: List<AccountUiModel>,
-    onAccountSelected: (AccountUiModel) -> Unit,
-    onDismissRequest: () -> Unit,
-    modifier: Modifier = Modifier
+fun AccountBottomSheetContent(
+    onDone: () -> Unit = {}
 ) {
-    ModalBottomSheet(
-        onDismissRequest = onDismissRequest,
-        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp), // Твои 24px из Figma
-        containerColor = MaterialTheme.colorScheme.surface,
-        dragHandle = { BottomSheetDefaults.DragHandle() }, // Полоска сверху шторки
-        modifier = modifier
-            .width(412.dp) // Ширина из Figma (на реальных устройствах лучше fillMaxWidth)
-            .heightIn(max = 480.dp) // Ограничение по высоте из Figma
+    var selectedAccount by remember { mutableStateOf("Все счета") }
+
+    val accounts = listOf(
+        "Все счета",
+        "Сбербанк",
+        "Тинькофф",
+        "Наличные"
+    )
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(24.dp)
     ) {
-        Column(
+        Text(
+            text = "Счёт",
+            fontSize = 24.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = Color(0xFF1D1B20)
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        accounts.forEach { account ->
+            AccountRowItem(
+                account = account,
+                isSelected = selectedAccount == account,
+                onClick = { selectedAccount = account }
+            )
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Button(
+            onClick = onDone,
             modifier = Modifier
                 .fillMaxWidth()
-                .navigationBarsPadding() // Отступ под системную навигацию Android
-                .padding(horizontal = 16.dp)
+                .height(48.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFF6750A4)
+            ),
+            shape = RoundedCornerShape(100.dp)
         ) {
-            // Заголовок шторки
             Text(
-                text = "Счёт",
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(vertical = 16.dp)
+                text = "ГОТОВО",
+                color = Color.White,
+                fontWeight = FontWeight.Medium,
+                fontSize = 14.sp
             )
-
-            // Список счетов
-            LazyColumn(
-                modifier = Modifier.fillMaxWidth(),
-                contentPadding = PaddingValues(bottom = 24.dp)
-            ) {
-                // Пункт "Все счета"
-                item {
-                    AccountRow(
-                        title = "Все счета",
-                        description = null,
-                        emoji = "🌐",
-                        isSelected = selectedAccountId == null,
-                        onClick = {
-                            onAccountSelected(AccountUiModel(
-                                id = "all", name = "Все счета", description = null,
-                            ))
-                        }
-                    )
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                }
-
-                // Динамический список из сети/БД
-                items(accounts) { account ->
-                    AccountRow(
-                        title = account.name,
-                        description = account.description,
-                        isSelected = account.id == selectedAccountId,
-                        onClick = { onAccountSelected(account) }
-                    )
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                }
-            }
         }
     }
 }
 
 @Composable
-private fun AccountRow(
-    title: String,
-    description: String?,
+private fun AccountRowItem(
+    account: String,
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(vertical = 12.dp, horizontal = 4.dp),
+            .height(56.dp)
+            .clickable { onClick() }
+            .padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.weight(1f)
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // Плейсхолдер для иконки (как на макете)
             Box(
                 modifier = Modifier
                     .size(40.dp)
-                    .padding(end = 12.dp)
-                // Тут можно добавить фон/иконку банка
-            )
+                    .clip(CircleShape)
+                    .background(getAccountColor(account)),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = getAccountInitial(account),
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 16.sp
+                )
+            }
 
             Column {
                 Text(
-                    text = title,
+                    text = account,
                     fontSize = 16.sp,
+                    color = Color(0xFF1D1B20),
                     fontWeight = FontWeight.Medium
                 )
-                if (!description.isNullSizeOrEmpty()) {
+                if (account == "Сбербанк") {
                     Text(
-                        text = description,
+                        text = "Дебетовая карта",
                         fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = Color(0xFF757575)
                     )
                 }
             }
         }
 
-        // Галочка выбранного элемента
-        if (isSelected) {
-            Icon(
-                imageVector = Icons.Default.Check,
-                contentDescription = "Выбрано",
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(20.dp)
+        RadioButton(
+            selected = isSelected,
+            onClick = onClick,
+            colors = RadioButtonDefaults.colors(
+                selectedColor = Color(0xFF6750A4)
             )
-        }
+        )
     }
 }
 
-// Вспомогательная функция для проверки строк
-private fun String?.isNullSizeOrEmpty(): Boolean = this == null || this.isEmpty()
+private fun getAccountColor(account: String): Color {
+    return when (account) {
+        "Все счета" -> Color(0xFF9E9E9E)
+        "Сбербанк" -> Color(0xFF4CAF50)
+        "Тинькофф" -> Color(0xFFFF9800)
+        "Наличные" -> Color(0xFF2196F3)
+        else -> Color(0xFF9E9E9E)
+    }
+}
+
+private fun getAccountInitial(account: String): String {
+    return when (account) {
+        "Все счета" -> "В"
+        "Сбербанк" -> "С"
+        "Тинькофф" -> "Т"
+        "Наличные" -> "Н"
+        else -> account.take(1)
+    }
+}

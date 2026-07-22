@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -22,21 +21,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/**
- * Универсальный элемент списка.
- *
- * @param emoji - эмодзи для иконки
- * @param title - основной текст (название)
- * @param trailingText - текст справа (сумма)
- * @param subtitle - дополнительный текст под названием (опционально)
- * @param onClick - действие при клике
- * @param modifier - модификатор
- */
+
 @Composable
 fun BaseListItem(
     emoji: String,
     title: String,
-    trailingText: String,
+    trailingText: String?,
     subtitle: String? = null,
     onClick: () -> Unit = {},
     modifier: Modifier = Modifier
@@ -49,7 +39,6 @@ fun BaseListItem(
             .padding(horizontal = 20.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Иконка с эмодзи в круге
         Box(
             modifier = Modifier
                 .size(40.dp)
@@ -68,7 +57,6 @@ fun BaseListItem(
 
         Spacer(modifier = Modifier.width(16.dp))
 
-        // Основной контент (название + опциональный подзаголовок)
         Column(
             modifier = Modifier.weight(1f)
         ) {
@@ -89,12 +77,13 @@ fun BaseListItem(
 
         Spacer(modifier = Modifier.width(16.dp))
 
-        // Сумма справа
-        Text(
-            text = trailingText,
-            fontWeight = FontWeight.Medium,
-            fontSize = 14.sp,
-            color = Color(0xFF1D1B20)
-        )
+        if (trailingText != null) {
+            Text(
+                text = trailingText,
+                fontWeight = FontWeight.Medium,
+                fontSize = 14.sp,
+                color = Color(0xFF1D1B20)
+            )
+        }
     }
 }

@@ -16,19 +16,10 @@ import com.example.shmr.presentation.common.EmptyView
 import com.example.shmr.presentation.common.ErrorView
 import com.example.shmr.presentation.common.LoadingView
 
-/**
- * Экран аналитики.
- *
- * Требования:
- * - Нет бизнес-логики внутри @Composable функций
- * - Используются лучшие практики Compose
- * - Все состояния отображаются корректно
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AnalyticsScreen(
     viewModel: AnalyticsViewModel = hiltViewModel(),
-    modifier: Modifier = Modifier,
     onBackClick: () -> Unit = {}
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -66,8 +57,6 @@ fun AnalyticsScreen(
                 )
             }
         }
-
-        // BottomSheet для фильтров
         if (currentBottomSheet != AnalyticsBottomSheetType.NONE) {
             ModalBottomSheet(
                 onDismissRequest = { currentBottomSheet = AnalyticsBottomSheetType.NONE },

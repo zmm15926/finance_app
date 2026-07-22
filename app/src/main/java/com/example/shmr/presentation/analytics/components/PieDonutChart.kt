@@ -11,10 +11,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.shmr.domain.models.CategoryBreakdown
+import kotlin.math.abs
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PieDonutChart(
     total: String,
@@ -42,7 +45,7 @@ fun PieDonutChart(
                         startAngle = startAngle,
                         sweepAngle = sweepAngle,
                         useCenter = false,
-                        style = Stroke(width = 24.dp.toPx())
+                        style = Stroke(width = 20.dp.toPx())
                     )
                     startAngle += sweepAngle
                 }
@@ -52,41 +55,43 @@ fun PieDonutChart(
                 Text(
                     text = "Всего за период",
                     fontSize = 12.sp,
-                    color = Color(0xFF49454F).copy(alpha = 0.7f),
+                    color = Color(0xFF49454F).copy(alpha = 0.6f),
                 )
-                Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = total,
-                    fontSize = 26.sp,
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold,
                     color = Color(0xFF1D1B20)
                 )
             }
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(24.dp))
 
-        // Легенда категорий
-        androidx.compose.foundation.layout.FlowRow(
+        FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center,
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            maxItemsInEachRow = 2
         ) {
             categoryBreakdown.forEach { item ->
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(horizontal = 8.dp)
+                    modifier = Modifier
+                        .widthIn(min = 140.dp)
+                        .padding(horizontal = 6.dp)
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(10.dp)
                             .background(color = getCategoryColor(item.category), shape = CircleShape)
                     )
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = item.category,
-                        fontSize = 14.sp,
-                        color = Color(0xFF1D1B20)
+                        fontSize = 13.sp,
+                        color = Color(0xFF1D1B20),
+                        maxLines = 1
                     )
                 }
             }
@@ -97,13 +102,29 @@ fun PieDonutChart(
 fun getCategoryColor(category: String): Color {
     return when (category) {
         "Сдача квартиры" -> Color(0xFF4CAF50)
-        "Премия за проект" -> Color(0xFF2196F3)
         "Возврат налога" -> Color(0xFFFF9800)
-        "Подработка" -> Color(0xFF9C27B0)
-        "Фриланс" -> Color(0xFF00BCD4)
-        "Ремонт" -> Color(0xFF4CAF50)
-        "Авто" -> Color(0xFF2196F3)
-        "Другое" -> Color(0xFFFF9800)
-        else -> Color(0xFF9E9E9E)
+        "Премия за проект" -> Color(0xFF8BC34A)
+        "Подработка" -> Color(0xFFCDDC39)
+        "Фриланс" -> Color(0xFF009688)
+
+        "Продажа старой мебели" -> Color(0xFF9E9E9E)
+        "Покупка билетов" -> Color(0xFFE91E63)
+        "Магазин продуктов" -> Color(0xFF2196F3)
+        "Топливо для машины" -> Color(0xFF00BCD4)
+        "Покупка канцтоваров" -> Color(0xFF9C27B0)
+        "Кэшбэк на карту" -> Color(0xFF3F51B5)
+        "Оплата интернета" -> Color(0xFFFF5722)
+        "Обед в кафе" -> Color(0xFFFFC107)
+        "Подписка на сервис" -> Color(0xFF607D8B)
+
+        "Ремонт" -> Color(0xFF9575CD)
+        "Авто" -> Color(0xFF4FC3F7)
+        "Другое" -> Color(0xFFFF8A65)
+
+        else -> {
+            val hash = abs(category.hashCode())
+            val h = (hash % 360).toFloat()
+            Color(android.graphics.Color.HSVToColor(floatArrayOf(h, 0.65f, 0.80f)))
+        }
     }
 }

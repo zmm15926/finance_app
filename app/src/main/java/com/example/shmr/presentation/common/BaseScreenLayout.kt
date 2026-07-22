@@ -26,7 +26,6 @@ fun <T : Any> BaseScreenLayout(
     items: List<T>,
     modifier: Modifier = Modifier,
     itemContent: @Composable (T) -> Unit,
-    onItemClick: ((T) -> Unit)? = null
 ) {
     Scaffold(
         containerColor = containerColor,

@@ -14,15 +14,6 @@ import java.text.SimpleDateFormat
 import java.util.*
 import javax.inject.Inject
 
-/**
- * ViewModel для экрана аналитики.
- *
- * Требования:
- * - Вся бизнес-логика здесь, не в UI
- * - Сортировка от новых к старым
- * - Default период: начало текущего месяца до текущей даты
- * - Асинхронные запросы не на главном потоке
- */
 @HiltViewModel
 class AnalyticsViewModel @Inject constructor(
     private val repository: AnalyticsRepository
@@ -44,13 +35,11 @@ class AnalyticsViewModel @Inject constructor(
             _state.value = AnalyticsUiState.Loading
             try {
                 val (startDate, endDate) = period.getDateRange()
-                // Получение данных из сети через репозиторий
                 val transactions = repository.getTransactions(startDate, endDate)
 
                 if (transactions.isEmpty()) {
                     _state.value = AnalyticsUiState.Empty
                 } else {
-                    // Сортировка от новых к старым
                     val sorted = transactions.sortedByDescending { it.date }
                     val total = sorted.sumOf { it.amount }
                     val breakdown = buildCategoryBreakdown(sorted)
@@ -96,10 +85,6 @@ class AnalyticsViewModel @Inject constructor(
     }
 }
 
-/**
- * Периоды для фильтрации.
- * Default: THIS_MONTH (от начала текущего месяца до текущей даты)
- */
 enum class Period {
     THIS_MONTH, LAST_MONTH, CUSTOM;
 
@@ -135,7 +120,6 @@ enum class Period {
                 start to end
             }
             CUSTOM -> {
-                // TODO: реализовать выбор произвольных дат
                 Date() to Date()
             }
         }

@@ -1,8 +1,7 @@
 package com.example.shmr.presentation.analytics.components.bottomSheets
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.*
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -16,19 +15,26 @@ fun AnalyticsBottomSheetContent(
     state: AnalyticsUiState.Content?,
     onDone: () -> Unit
 ) {
-    when (type) {
-        AnalyticsBottomSheetType.TYPE -> TypeBottomSheetContent(onDone = onDone)
-        AnalyticsBottomSheetType.PERIOD -> PeriodBottomSheetContent()
-        AnalyticsBottomSheetType.CATEGORIES -> CategoriesBottomSheetContent(onApply = onDone)
-        AnalyticsBottomSheetType.ACCOUNT -> AccountBottomSheetContent()
-        AnalyticsBottomSheetType.DETAILS -> {
-            if (state != null) {
-                DetailsBottomSheetContent(
-                    total = state.total,
-                    categoryBreakdown = state.categoryBreakdown
+   when (type) {
+                AnalyticsBottomSheetType.TYPE -> TypeBottomSheetContent(onDone = onDone)
+                AnalyticsBottomSheetType.PERIOD -> PeriodBottomSheetContent(
+                    onDone = onDone,
+                    onApply = { start, end ->
+                        // TODO: применить выбранные даты
+                    }
                 )
+
+                AnalyticsBottomSheetType.CATEGORIES -> CategoriesBottomSheetContent(onApply = onDone)
+                AnalyticsBottomSheetType.ACCOUNT -> AccountBottomSheetContent(onDone = onDone)
+                AnalyticsBottomSheetType.DETAILS -> {
+                    if (state != null) {
+                        DetailsBottomSheetContent(
+                            total = state.total,
+                            categoryBreakdown = state.categoryBreakdown
+                        )
+                    }
+                }
+
+                else -> {}
             }
         }
-        else -> {}
-    }
-}

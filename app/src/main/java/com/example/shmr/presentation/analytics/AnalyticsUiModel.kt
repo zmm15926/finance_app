@@ -2,12 +2,6 @@ package com.example.shmr.presentation.analytics
 
 import androidx.compose.ui.graphics.Color
 
-/**
- * UI-модели для отображения на экране аналитики.
- *
- * Требование: Нет использования сетевых моделей для отрисовки UI.
- * Все данные подготовлены в ViewModel.
- */
 data class AnalyticsUiData(
     val total: String,
     val categoryBreakdown: List<CategoryBreakdownUi>,

@@ -8,14 +8,14 @@ data class TransactionNetwork(
     val id: String,
 
     @SerializedName("amount")
-    val amount: Double,  // сумма может быть с копейками, поэтому Double
+    val amount: Double,
 
     @SerializedName("category")
-    val category: String,  // категория: "Ремонт", "Авто", "Другое"
+    val category: String,
 
     @SerializedName("date")
-    val date: String,  // дата транзакции
+    val date: String,
 
     @SerializedName("type")
-    val type: String  // "expense" (расход) или "income" (доход)
+    val type: String
 )

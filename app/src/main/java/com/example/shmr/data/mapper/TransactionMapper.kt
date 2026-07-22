@@ -21,10 +21,10 @@ class TransactionMapper @Inject constructor() {
             amount = network.amount,
             category = network.category,
             date = parsedDate,
-            type = when (network.type.lowercase()) {  // приводим к нижнему регистру для надёжности
+            type = when (network.type.lowercase()) {
                 "expense" -> TransactionType.EXPENSE
                 "income" -> TransactionType.INCOME
-                else -> TransactionType.EXPENSE  // значение по умолчанию
+                else -> TransactionType.EXPENSE
             }
         )
     }
