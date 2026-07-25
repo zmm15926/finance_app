@@ -17,8 +17,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.shmr.domain.models.CategoryBreakdown
-import com.example.shmr.presentation.analytics.components.getCategoryColor
-
 
 @Composable
 fun DetailsBottomSheetContent(
@@ -44,7 +42,6 @@ fun DetailsBottomSheetContent(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Круговая диаграмма
         Box(
             modifier = Modifier.size(220.dp),
             contentAlignment = Alignment.Center
@@ -85,7 +82,6 @@ fun DetailsBottomSheetContent(
 
         Spacer(modifier = Modifier.height(32.dp))
 
-        // Список категорий
         Column(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(24.dp)
@@ -173,5 +169,19 @@ private fun CategoryRowItem(
                     .background(color)
             )
         }
+    }
+}
+
+private fun getCategoryColor(category: String): Color {
+    return when (category) {
+        "Сдача квартиры" -> Color(0xFF4CAF50)
+        "Премия за проект" -> Color(0xFF2196F3)
+        "Возврат налога" -> Color(0xFFFF9800)
+        "Подработка" -> Color(0xFF9C27B0)
+        "Фриланс" -> Color(0xFF00BCD4)
+        "Ремонт" -> Color(0xFF4CAF50)
+        "Авто" -> Color(0xFF2196F3)
+        "Другое" -> Color(0xFFFF9800)
+        else -> Color(0xFF9E9E9E)
     }
 }

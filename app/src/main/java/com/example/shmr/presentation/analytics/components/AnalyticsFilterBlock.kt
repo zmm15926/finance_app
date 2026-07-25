@@ -21,33 +21,35 @@ fun AnalyticsFilterBlock(
     onFilterClick: (AnalyticsBottomSheetType) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Card(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
-    ) {
-        Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+    Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 12.dp)
+        ) {
             FilterRowItem(
                 imageVector = Icons.Default.List,
                 title = "Тип",
                 valueText = filters.type,
                 onClick = { onFilterClick(AnalyticsBottomSheetType.TYPE) }
             )
+            FilterDivider()
+
             FilterRowItem(
                 imageVector = Icons.Default.CalendarMonth,
                 title = "Период",
                 valueText = filters.period,
                 onClick = { onFilterClick(AnalyticsBottomSheetType.PERIOD) }
             )
+            FilterDivider()
+
             FilterRowItem(
                 imageVector = Icons.Default.LocalOffer,
                 title = "Статьи",
                 valueText = filters.categories,
                 onClick = { onFilterClick(AnalyticsBottomSheetType.CATEGORIES) }
             )
+            FilterDivider()
+
             FilterRowItem(
                 imageVector = Icons.Default.CreditCard,
                 title = "Счёт",
@@ -56,7 +58,7 @@ fun AnalyticsFilterBlock(
             )
         }
     }
-}
+
 
 @Composable
 private fun FilterRowItem(
@@ -78,14 +80,15 @@ private fun FilterRowItem(
             Icon(
                 imageVector = imageVector,
                 contentDescription = null,
-                tint = Color(0xFF49454F),
+                tint = Color(0xFF1D1B20),
                 modifier = Modifier.size(22.dp)
             )
-            Spacer(modifier = Modifier.width(12.dp))
+            Spacer(modifier = Modifier.width(16.dp))
             Text(
                 text = title,
                 fontSize = 16.sp,
-                color = Color(0xFF1D1B20)
+                color = Color(0xFF1D1B20),
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Normal
             )
         }
 
@@ -100,11 +103,20 @@ private fun FilterRowItem(
             ) {
                 Text(
                     text = valueText,
-                    color = Color(0xFF49454F),
+                    color = Color(0xFF1D1B20),
                     fontSize = 14.sp,
                     fontWeight = androidx.compose.ui.text.font.FontWeight.Medium
                 )
             }
         }
     }
+}
+
+@Composable
+private fun FilterDivider() {
+    HorizontalDivider(
+        modifier = Modifier.padding(horizontal = 16.dp),
+        color = Color(0xFFCAC4D0).copy(alpha = 0.3f),
+        thickness = 1.dp
+    )
 }

@@ -7,13 +7,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
-/**
- * Отображение состояния загрузки.
- *
- * ПОЧЕМУ BOX С CENTER?
- * - Центрируем индикатор загрузки по центру экрана.
- * - fillMaxSize() занимает всё доступное пространство.
- */
 @Composable
 fun LoadingView() {
     Box(

@@ -27,41 +27,32 @@ object MockData {
         )
 
     private val accounts = listOf(
-        AccountUiModel("acc_1", "Яндекс Pay", "123 322 ₽", "💳"),
-        AccountUiModel("acc_2", "Газпромбанк", "122 322 ₽", "🏦"),
-        AccountUiModel("acc_3", "Сбербанк", "122 322 ₽", "🏦")
+        AccountUiModel("acc_1", "Яндекс Pay", "123 322 ₽", description = "Дебетовая карта","💳"),
+        AccountUiModel("acc_2", "Газпромбанк", "122 322 ₽", description = "Кредитная карта","🏦"),
+        AccountUiModel("acc_3", "Сбербанк", "122 322 ₽", description = "В кармане","🏦")
     )
     suspend fun getExpenses(): List<ExpenseUiModel> {
-        // Имитируем задержку сети (0.5 секунды)
+
         delay(500)
         return expenses
     }
 
-    /**
-     * Получить список доходов.
-     */
     suspend fun getIncomes(): List<IncomeUiModel> {
         delay(500)
         return incomes
     }
 
-    /**
-     * Получить список счетов.
-     */
+
     suspend fun getAccounts(): List<AccountUiModel> {
         delay(500)
         return accounts
     }
 
-    /**
-     * Получить все транзакции для аналитики.
-     */
     suspend fun getTransactions(): List<Transaction> {
         delay(500)
 
         val allTransactions = mutableListOf<Transaction>()
 
-        // Расходы -> Транзакции
         expenses.forEach { expense ->
             allTransactions.add(
                 Transaction(
@@ -74,7 +65,6 @@ object MockData {
             )
         }
 
-        // Доходы -> Транзакции
         incomes.forEach { income ->
             allTransactions.add(
                 Transaction(
@@ -90,9 +80,6 @@ object MockData {
         return allTransactions
     }
 
-    /**
-     * Вспомогательная функция для генерации дат.
-     */
     private fun getMockDate(): java.util.Date {
         val calendar = java.util.Calendar.getInstance()
         val daysAgo = (1..30).random()

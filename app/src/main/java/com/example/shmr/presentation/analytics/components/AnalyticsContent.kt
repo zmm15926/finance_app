@@ -37,7 +37,6 @@ fun AnalyticsContent(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Круговая диаграмма
         item {
             PieDonutChart(
                 total = total,
@@ -46,7 +45,6 @@ fun AnalyticsContent(
             )
         }
 
-        // Блок фильтров
         item {
             AnalyticsFilterBlock(
                 filters = currentFilters,
@@ -54,7 +52,6 @@ fun AnalyticsContent(
             )
         }
 
-        // Заголовок "Транзакции"
         item {
             Text(
                 text = "Транзакции",
@@ -66,34 +63,7 @@ fun AnalyticsContent(
             )
         }
 
-        // Чипсы фильтров (Расходы, Доходы, Счета)
-        item {
-            var selectedTab by remember { mutableStateOf(0) }
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                FilterChip(
-                    selected = selectedTab == 0,
-                    onClick = { selectedTab = 0 },
-                    label = "Расходы"
-                )
-                FilterChip(
-                    selected = selectedTab == 1,
-                    onClick = { selectedTab = 1 },
-                    label = "Доходы"
-                )
-                FilterChip(
-                    selected = selectedTab == 2,
-                    onClick = { selectedTab = 2 },
-                    label = "Счета"
-                )
-            }
-        }
 
-        // Список транзакций
         items(
             items = transactions,
             key = { it.id }

@@ -12,16 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/**
- * Иконка в круге с обводкой.
- * Использует эмодзи для отображения.
- *
- * @param emoji - эмодзи для отображения
- * @param modifier - модификатор
- * @param size - размер круга
- * @param emojiSize - размер эмодзи
- * @param borderColor - цвет обводки
- */
+
 @Composable
 fun IconWithCircle(
     emoji: String,
